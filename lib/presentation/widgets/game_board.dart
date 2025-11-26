@@ -101,8 +101,8 @@ class GameBoard extends StatelessWidget {
             children: gameState.currentTrick.map((card) {
               return CardWidget(
                 card: card,
-                width: 60,
-                height: 90,
+                width: 90,
+                height: 150,
               );
             }).toList(),
           ),

@@ -12,14 +12,14 @@ class CardWidget extends StatelessWidget {
   final double height;
 
   const CardWidget({
-    Key? key,
+    super.key,
     required this.card,
     this.faceUp = true,
     this.isSelected = false,
     this.onTap,
-    this.width = 80,
-    this.height = 120,
-  }) : super(key: key);
+    this.width = 90,
+    this.height = 200,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class CardWidget extends StatelessWidget {
         duration: Duration(milliseconds: 200),
         width: width,
         height: height,
-        margin: EdgeInsets.symmetric(horizontal: 4),
+        margin: EdgeInsets.symmetric(horizontal: 2),
         transform: Matrix4.identity()
           ..translate(0.0, isSelected ? -20.0 : 0.0),
         child: Stack(
@@ -41,7 +41,7 @@ class CardWidget extends StatelessWidget {
                 boxShadow: [
                   BoxShadow(
                     color: Colors.black26,
-                    blurRadius: 4,
+                    blurRadius: 3,
                     offset: Offset(2, 2),
                   ),
                 ],
@@ -52,7 +52,7 @@ class CardWidget extends StatelessWidget {
                   faceUp ? CardAssets.getCardPath(card) : CardAssets.cardBack,
                   width: width,
                   height: height,
-                  fit: BoxFit.cover,
+                  fit: BoxFit.fill,
                   errorBuilder: (context, error, stackTrace) {
                     // Fallback si l'image n'est pas trouvée
                     return Container(
@@ -60,7 +60,7 @@ class CardWidget extends StatelessWidget {
                       height: height,
                       decoration: BoxDecoration(
                         color: Colors.white,
-                        border: Border.all(color: Colors.black, width: 2),
+                        border: Border.all(color: Colors.black, width: 1),
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Center(

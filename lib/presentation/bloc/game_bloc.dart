@@ -11,7 +11,7 @@ import 'game_state_bloc.dart';
 
 enum BotDifficulty { easy, medium, hard }
 
-class GameBloc extends Bloc {
+class GameBloc extends Bloc<GameEvent, GameBlocState> {
   final StartGame startGame;
   final MakeBid makeBid;
   final PlayCard playCard;

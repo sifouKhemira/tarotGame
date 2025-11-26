@@ -28,7 +28,7 @@ class HomePage extends StatelessWidget {
               children: [
                 Container(
                   width: 120,
-                  height: 180,
+                  height: 240,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
                     boxShadow: [
